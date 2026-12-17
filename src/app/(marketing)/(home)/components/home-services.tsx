@@ -1,37 +1,68 @@
 import Image from "next/image";
+import Reveal from "@/components/motion/reveal";
 import { SERVICE_CATEGORIES, whatsappLink } from "@/lib/sensa-services";
 
 export default function HomeServices() {
   return (
-    <section id="services" className="bg-cream py-20 text-ink lg:py-28">
-      <div className="site-container">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="type-eyebrow text-brand">Treatments</p>
-          <h2 className="type-h1 mt-4">Care for skin, brows, lashes <span className="type-italic text-brand">&amp; body.</span></h2>
-          <p className="type-lead mt-5 text-muted">
-            Six treatment families, one licensed aesthetician. Choose yours,
-            see the honest from-price, and book in one tap.
-          </p>
+    <section id="services" className="border-t border-hairline bg-paper py-20 lg:py-28">
+      <div className="site-container grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <Reveal>
+              <p className="type-eyebrow text-forest">Treatments</p>
+              <h2 className="type-h1 mt-4 text-ink">
+                Treatments, <span className="type-italic text-forest">honestly priced.</span>
+              </h2>
+              <p className="type-lead mt-5 max-w-sm text-stone">
+                Six treatment families, honest from-prices, one licensed
+                aesthetician. Tap any treatment to book it on WhatsApp.
+              </p>
+              <a href="#prices" className="btn-line type-button-sm mt-8">
+                See Full Price Menu
+              </a>
+            </Reveal>
+          </div>
         </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {SERVICE_CATEGORIES.map((s) => (
-            <article key={s.id} className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-brown/15">
-              <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-                <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  style={{ objectPosition: s.imagePosition ?? "50% 50%" }} />
-                <span className="type-overline absolute left-4 top-4 rounded-full bg-cream/92 px-3 py-1.5 text-brand">{s.pill}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <h3 className="type-h3">{s.name}</h3>
-                <p className="type-body mt-2.5 flex-1 text-muted">{s.description}</p>
-                <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
-                  <p className="type-body-sm text-muted">From <span className="type-price text-brand">{s.fromPrice}</span></p>
-                  <a href={whatsappLink(`Hello SenSa Beauty & Spa, I would like to book ${s.name}.`)} target="_blank" rel="noreferrer"
-                    className="type-nav text-brand underline-offset-4 hover:underline">Book →</a>
-                </div>
-              </div>
-            </article>
+
+        <div className="lg:col-span-8">
+          {SERVICE_CATEGORIES.map((s, i) => (
+            <Reveal key={s.id}>
+              <a
+                href={whatsappLink(`Hello SenSa Beauty & Spa, I would like to book: ${s.name}.`)}
+                target="_blank"
+                rel="noreferrer"
+                className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-hairline py-7 first:border-t sm:gap-8"
+              >
+                <span className="type-caption tracking-[0.2em] text-sage">
+                  0{i + 1}
+                </span>
+                <span className="flex min-w-0 items-center gap-6">
+                  <span className="img-zoom relative hidden h-24 w-20 shrink-0 overflow-hidden rounded-t-[2.5rem] rounded-b-xl sm:block">
+                    <Image
+                      src={s.image}
+                      alt={s.imageAlt}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                      style={{ objectPosition: s.imagePosition ?? "50% 50%" }}
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="type-h3 block text-ink transition-colors group-hover:text-forest">
+                      {s.name}
+                    </span>
+                    <span className="type-body mt-1.5 block max-w-xl text-stone">
+                      {s.description}
+                    </span>
+                  </span>
+                </span>
+                <span className="text-right">
+                  <span className="type-caption block uppercase tracking-[0.16em] text-stone">from</span>
+                  <span className="type-price text-forest">{s.fromPrice}</span>
+                  <span className="mt-1 block text-forest transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

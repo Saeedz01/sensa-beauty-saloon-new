@@ -1,10 +1,23 @@
 /*
- * SenSa colour tokens — client colours: red, black, light brown, golden.
- * Contrast-checked: ink on cream 17.16:1, deep red on cream 8.65:1,
- * white on deep red 9.54:1, gold on black 7.82:1. Gold on cream is
- * 2.19:1, so gold is accent/border/icon only on light backgrounds.
+ * SenSa colour tokens — v4 botanical calm (17 Dec 2026).
+ * New palette contrast-checked: ink on porcelain 15.7:1, forest on
+ * porcelain 10.9:1, white on forest 12.3:1, muted on porcelain 5.9:1,
+ * gold on porcelain 2.1:1 (hairlines only, never text), gold on
+ * forest 5.1:1. Legacy cream/ink/gold values are kept EXACT so the
+ * unchanged footer renders identically.
  */
 :root {
+  /* v4 palette */
+  --color-porcelain: #f5f0e8;
+  --color-paper: #fcfaf6;
+  --color-mist: #e7ede6;
+  --color-forest: #1e3a32;
+  --color-forest-deep: #142a24;
+  --color-sage: #5f7267;
+  --color-stone: #655a4e;
+  --color-hairline: #e0d5c4;
+
+  /* Legacy tokens — footer/logo depend on these exact values */
   --color-cream: #faf3e8;
   --color-sand: #f3e7d7;
   --color-tan: #d9bfa3;

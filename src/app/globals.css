@@ -3,6 +3,14 @@
 @import "../styles/typography.css";
 
 @theme inline {
+  --color-porcelain: var(--color-porcelain);
+  --color-paper: var(--color-paper);
+  --color-mist: var(--color-mist);
+  --color-forest: var(--color-forest);
+  --color-forest-deep: var(--color-forest-deep);
+  --color-sage: var(--color-sage);
+  --color-stone: var(--color-stone);
+  --color-hairline: var(--color-hairline);
   --color-cream: var(--color-cream);
   --color-sand: var(--color-sand);
   --color-tan: var(--color-tan);
@@ -23,104 +31,48 @@
 }
 
 html { scroll-behavior: smooth; }
-body { overflow-x: clip; background: var(--color-cream); color: var(--color-ink); }
-::selection { background: var(--color-brand); color: #fff; }
+body { overflow-x: clip; background: var(--color-porcelain); color: var(--color-ink); }
+::selection { background: var(--color-forest); color: #fff; }
 
 @layer components {
+  /* Container values unchanged — footer layout depends on them */
   .site-container { margin-inline: auto; width: 100%; max-width: 1440px; padding-inline: 1.25rem; }
   @media (min-width: 1024px) { .site-container { padding-inline: 4rem; } }
-  .btn-gold, .btn-ghost, .btn-red, .btn-outline {
+  .content-narrow { margin-inline: auto; width: 100%; max-width: 1200px; }
+
+  .btn-forest, .btn-line, .btn-gold, .btn-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    padding: 1rem 2rem; border-radius: 999px; text-transform: uppercase;
-    letter-spacing: .14em; cursor: pointer;
-    transition: transform 250ms ease, background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+    padding: 1rem 2.25rem; border-radius: 999px; text-transform: uppercase;
+    letter-spacing: .14em; cursor: pointer; min-height: 3.25rem;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
   }
+  .btn-forest { background: var(--color-forest); color: #fff; }
+  .btn-forest:hover { background: var(--color-forest-deep); }
+  .btn-line { border: 1px solid var(--color-forest); color: var(--color-forest); background: transparent; }
+  .btn-line:hover { background: var(--color-mist); }
+  /* Footer buttons — unchanged appearance */
   .btn-gold { background: var(--color-gold); color: var(--color-ink); }
-  .btn-gold:hover { background: var(--color-gold-light); transform: translateY(-2px); }
-  .btn-red { background: var(--color-brand); color: #fff; }
-  .btn-red:hover { background: var(--color-brand-bright); transform: translateY(-2px); }
+  .btn-gold:hover { background: var(--color-gold-light); }
   .btn-ghost { border: 1px solid rgb(250 243 232 / .45); color: var(--color-cream); }
-  .btn-ghost:hover { border-color: var(--color-gold); color: var(--color-gold-light); transform: translateY(-2px); }
-  .btn-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); background: transparent; }
-  .btn-outline:hover { background: var(--color-ink); color: var(--color-cream); transform: translateY(-2px); }
+  .btn-ghost:hover { border-color: var(--color-gold); color: var(--color-gold-light); }
+
   .outline-text { color: transparent; -webkit-text-stroke: 1.5px rgb(201 162 39 / .55); }
   .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
-  .vertical-label { writing-mode: vertical-rl; transform: rotate(180deg); }
-  .arch { border-radius: 999px 999px 1.5rem 1.5rem; }
-  .arch-frame { border-radius: 999px 999px 1.5rem 1.5rem; box-shadow: 0 0 0 1px var(--color-gold), 0 0 0 10px var(--color-cream), 0 0 0 11px var(--color-tan); }
+
+  /* Meaningful motion only: gentle reveal as content enters.
+     Content is visible by default; JS adds .reveal-init then .is-in. */
+  .reveal-init { transform: translateY(14px); }
+  .reveal-init.is-in {
+    transform: none;
+    transition: transform 700ms ease;
+  }
+  .img-zoom img { transition: transform 900ms ease; }
+  .img-zoom:hover img { transform: scale(1.04); }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-  }
-
-  /* Salon film: pinned treatment storytelling (home-ritual) */
-  .film-stage {
-    position: relative; overflow: hidden; isolation: isolate;
-    background:
-      radial-gradient(90rem 55rem at 82% -10%, rgb(193 39 45 / .5), transparent 60%),
-      radial-gradient(70rem 50rem at -10% 110%, rgb(201 162 39 / .28), transparent 55%),
-      linear-gradient(155deg, #650d17 0%, #3d0a10 46%, #14100e 100%);
-  }
-  .film-grain {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .5;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
-  }
-  .film-vignette {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgb(10 5 4 / .55) 100%);
-  }
-  .film-glow {
-    position: absolute; z-index: 0; width: 58vmax; height: 58vmax; border-radius: 999px;
-    right: -14vmax; top: 50%; transform: translateY(-50%); pointer-events: none;
-    filter: blur(70px); opacity: 0;
-  }
-  .film-word {
-    position: absolute; z-index: 0; right: -1rem; bottom: 3.5rem; pointer-events: none;
-    color: transparent; -webkit-text-stroke: 1px rgb(227 200 120 / .22);
-    line-height: .9; white-space: nowrap; user-select: none;
-  }
-  .film-particle {
-    position: absolute; z-index: 2; border-radius: 999px; pointer-events: none;
-    background: radial-gradient(circle, #f3dfae 0%, rgb(201 162 39 / .55) 55%, transparent 72%);
-  }
-  .film-photo {
-    position: relative; overflow: hidden;
-    border-radius: 999px 999px 1.75rem 1.75rem;
-    box-shadow: 0 40px 90px -18px rgb(0 0 0 / .65), 0 0 0 1px rgb(227 200 120 / .45);
-  }
-  .film-photo::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, transparent 58%, rgb(20 10 8 / .42) 100%);
-  }
-  .film-arch-line {
-    position: absolute; inset: -8px; z-index: 4; pointer-events: none;
-    border: 1px solid rgb(227 200 120 / .65);
-    border-radius: 999px 999px 2rem 2rem;
-    box-shadow: 0 0 24px rgb(201 162 39 / .28), inset 0 0 24px rgb(201 162 39 / .12);
-  }
-  .film-chip {
-    display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap;
-    padding: .65rem 1.05rem; border-radius: 999px; color: var(--color-cream);
-    background: linear-gradient(135deg, rgb(250 243 232 / .2), rgb(250 243 232 / .07));
-    border: 1px solid rgb(227 200 120 / .55);
-    box-shadow: 0 18px 40px -12px rgb(0 0 0 / .6);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  }
-  .film-chip::before {
-    content: ""; width: .45rem; height: .45rem; border-radius: 999px; flex: none;
-    background: var(--color-gold-light); box-shadow: 0 0 10px var(--color-gold);
-  }
-  .film-seal {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    width: 7.25rem; height: 7.25rem; border-radius: 999px; text-align: center;
-    color: var(--color-ink);
-    background: radial-gradient(circle at 32% 28%, #f3dfae, var(--color-gold) 62%, #a37f1c);
-    box-shadow: 0 24px 50px -14px rgb(0 0 0 / .65), inset 0 0 0 1px rgb(255 255 255 / .35), inset 0 0 0 7px rgb(101 13 23 / .16);
-  }
-  .film-rail-track { height: 2px; background: rgb(250 243 232 / .22); border-radius: 999px; overflow: hidden; }
-  .film-rail-fill {
-    height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0);
-    background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
-    box-shadow: 0 0 12px rgb(201 162 39 / .8);
+    .reveal-init { transform: none; transition: none; }
+    .img-zoom img { transition: none; }
+    .img-zoom:hover img { transform: none; }
   }
 }

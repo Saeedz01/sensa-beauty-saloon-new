@@ -1,5 +1,5 @@
 import HomeHero from "./components/home-hero";
-import HomeRitual from "./components/home-ritual";
+import HomeSignature from "./components/home-signature";
 import HomeServices from "./components/home-services";
 import HomePrices from "./components/home-prices";
 import HomeOffer from "./components/home-offer";
@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <HomeRitual />
+      <HomeSignature />
       <HomeServices />
       <HomePrices />
       <HomeOffer />

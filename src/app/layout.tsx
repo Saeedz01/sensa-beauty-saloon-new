@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { Great_Vibes, Jost, Playfair_Display } from "next/font/google";
+import { Fraunces, Great_Vibes, Manrope } from "next/font/google";
 import "./globals.css";
 
 const script = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weight: "400" });
-const serif = Playfair_Display({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"] });
-const sans = Jost({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Fraunces({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+const sans = Manrope({ variable: "--font-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "SenSa Beauty & Spa | Ozone Park, NY",

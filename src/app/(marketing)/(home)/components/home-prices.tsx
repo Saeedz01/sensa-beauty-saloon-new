@@ -21,16 +21,16 @@ export default function HomePrices() {
   };
 
   return (
-    <section id="prices" className="bg-sand py-24 text-ink lg:py-32">
+    <section id="prices" className="border-t border-hairline bg-porcelain py-20 text-ink lg:py-32">
       <div className="site-container grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="type-eyebrow text-brand">Price Menu</p>
+          <p className="type-eyebrow text-forest">Price Menu</p>
           <h2 className="type-h1 mt-4">
             Honest prices,
             <br />
-            <span className="type-italic text-brand">no surprises.</span>
+            <span className="type-italic text-forest">no surprises.</span>
           </h2>
-          <p className="type-lead mt-5 text-muted">
+          <p className="type-lead mt-5 text-stone">
             Every price from the SenSa menu. Choose a category, then book on WhatsApp.
           </p>
           <div
@@ -50,10 +50,10 @@ export default function HomePrices() {
                 tabIndex={active === g.id ? 0 : -1}
                 onClick={() => setActive(g.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className={`type-button-sm min-h-11 rounded-full border px-5 py-2.5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`type-button-sm min-h-11 rounded-full border px-5 py-2.5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${
                   active === g.id
-                    ? "border-brand bg-brand text-cream shadow-lg shadow-brand/25"
-                    : "border-brown/40 bg-cream/60 text-ink hover:border-brand hover:text-brand"
+                    ? "border-forest bg-forest text-cream shadow-lg shadow-forest/20"
+                    : "border-hairline bg-paper text-ink hover:border-forest hover:text-forest"
                 }`}
               >
                 {g.title}
@@ -65,18 +65,18 @@ export default function HomePrices() {
           id="price-panel"
           role="tabpanel"
           aria-labelledby={`price-tab-${group.id}`}
-          className="rounded-[2rem] border border-gold/40 bg-cream p-7 shadow-xl shadow-brown/15 lg:col-span-8 lg:p-12"
+          className="rounded-3xl border border-hairline bg-paper p-7 shadow-sm shadow-black/5 lg:col-span-8 lg:p-12"
         >
-          <h3 className="type-h2 text-brand">{group.title}</h3>
+          <h3 className="type-h2 text-forest">{group.title}</h3>
           {group.note && (
-            <p className="type-body mt-3 rounded-xl bg-sand px-4 py-3 text-brown">{group.note}</p>
+            <p className="type-body mt-3 rounded-xl bg-mist px-4 py-3 text-forest">{group.note}</p>
           )}
-          <ul className="mt-6 divide-y divide-line">
+          <ul className="mt-6 divide-y divide-hairline">
             {group.items.map((item) => (
               <li key={item.name} className="flex items-baseline gap-3 py-3.5">
                 <span className="type-body-lg">{item.name}</span>
-                <span className="flex-1 border-b border-dotted border-tan" aria-hidden="true" />
-                <span className="type-price whitespace-nowrap text-brand">{item.price}</span>
+                <span className="flex-1 border-b border-dotted border-hairline" aria-hidden="true" />
+                <span className="type-price whitespace-nowrap text-forest">{item.price}</span>
               </li>
             ))}
           </ul>
@@ -84,7 +84,7 @@ export default function HomePrices() {
             href={whatsappLink(`Hello SenSa Beauty & Spa, I would like to book from: ${group.title}.`)}
             target="_blank"
             rel="noreferrer"
-            className="btn-red type-button-sm mt-8"
+            className="btn-forest type-button-sm mt-8"
           >
             Book {group.title}
           </a>
