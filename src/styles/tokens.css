@@ -1,0 +1,22 @@
+/*
+ * SenSa colour tokens — client colours: red, black, light brown, golden.
+ * Contrast-checked: ink on cream 17.16:1, deep red on cream 8.65:1,
+ * white on deep red 9.54:1, gold on black 7.82:1. Gold on cream is
+ * 2.19:1, so gold is accent/border/icon only on light backgrounds.
+ */
+:root {
+  --color-cream: #faf3e8;
+  --color-sand: #f3e7d7;
+  --color-tan: #d9bfa3;
+  --color-brown: #8a6a4f;
+  --color-ink: #14100e;
+  --color-coal: #1c1512;
+  --color-brand: #8a1420;
+  --color-brand-bright: #c1272d;
+  --color-brand-dark: #650d17;
+  --color-gold: #c9a227;
+  --color-gold-light: #e3c878;
+  --color-muted: #6f5b4c;
+  --color-line: #e4d3bd;
+  --color-whatsapp: #1faa55;
+}

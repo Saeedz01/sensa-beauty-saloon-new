@@ -1,0 +1,42 @@
+---
+description: Hard rules — 300-line limit, centralized typography, marketing page structure
+alwaysApply: true
+---
+
+# Sensa hard rules
+
+## No file over 300 lines
+
+- No project source file may exceed 300 lines (components, pages,
+  hooks, utilities, CSS, scripts, docs).
+- Split a growing file into logical components/hooks/utilities before
+  it crosses the limit. Never compress code artificially to fit.
+- Enforced by ESLint `max-lines` and `scripts/check-rules.mjs`
+  (`npm run lint` / `npm run check:rules`).
+
+## Centralized class-based typography
+
+- Every text size comes from the `.type-*` classes in
+  `src/styles/typography.css`: `type-display`, `type-h1` to `type-h6`,
+  `type-lead`, `type-body-lg`, `type-body`, `type-body-sm`,
+  `type-label`, `type-button`, `type-button-sm`, `type-nav`,
+  `type-caption`, `type-overline`, `type-price`, `type-mono`,
+  `type-code`, plus `type-medium` / `type-strong` / `type-bold`.
+- Never use Tailwind text-size utilities (`text-sm`, `text-lg`,
+  `text-3xl`, `text-[...]`), inline `fontSize`, or `font-size` in any
+  other CSS file. Headings scale fluidly, so no responsive text-size
+  utilities either.
+- Need a new size? Add a token + class in `typography.css` first.
+
+## Page structure: marketing folder, one folder per page
+
+- Every page lives in its own folder inside `src/app/(marketing)/`.
+  No `page.tsx` anywhere else.
+- Each page folder contains `page.tsx` plus a `components/` folder.
+  Every section of the page is its own file in `components/`, and
+  `page.tsx` only imports and composes those sections — no section
+  markup in `page.tsx`.
+- Home is `src/app/(marketing)/(home)/` (route group, URL stays `/`).
+  Other page folders are their URL segment, e.g.
+  `(marketing)/services/page.tsx` + `services/components/`.
+- Enforced by `scripts/check-rules.mjs` (`npm run lint`).
