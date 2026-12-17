@@ -1,34 +1,30 @@
 import Image from "next/image";
 import { GALLERY_IMAGES } from "@/lib/sensa-content";
 
-function Row({ reverse = false }: { reverse?: boolean }) {
-  const items = reverse ? [...GALLERY_IMAGES].reverse() : GALLERY_IMAGES;
-  return (
-    <div className="overflow-hidden" aria-hidden={reverse}>
-      <div className={`flex w-max gap-5 pr-5 ${reverse ? "marquee-track-rev" : "marquee-track"}`}>
-        {[...items, ...items].map((img, i) => (
-          <div key={i} className="relative h-56 w-72 shrink-0 overflow-hidden rounded-[1.5rem] md:h-72 md:w-96">
-            <Image src={img.src} alt={reverse ? "" : img.alt} fill sizes="384px" className="object-cover" style={{ objectPosition: img.position }} />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+const ROT = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "rotate-1", "-rotate-2", "rotate-2", "-rotate-3"];
 
 export default function HomeGallery() {
   return (
-    <section id="gallery" className="overflow-hidden bg-ink py-24 lg:py-28">
-      <div className="site-container mb-12 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="type-eyebrow text-gold">Gallery</p>
-          <h2 className="type-h1 mt-4 text-cream">Inside the <span className="type-italic text-gold-light">ritual.</span></h2>
+    <section id="gallery" className="bg-sand py-24 text-ink lg:py-32">
+      <div className="site-container">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="type-eyebrow text-brand">From the vanity table</p>
+            <h2 className="type-h1 mt-4">Pinned up <span className="type-italic text-brand">at SenSa.</span></h2>
+          </div>
+          <p className="type-script-md text-brown">facials · brows · lashes · massage</p>
         </div>
-        <p className="type-body-lg max-w-sm text-cream/70">Facials, brows, lashes and massage — the treatments behind the glow.</p>
-      </div>
-      <div className="space-y-5">
-        <Row />
-        <Row reverse />
+        <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4 lg:gap-8">
+          {GALLERY_IMAGES.map((img, i) => (
+            <figure key={`${img.src}-${i}`} className={`${ROT[i]} bg-white p-2.5 pb-4 shadow-lg shadow-brown/20 transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] ${i % 2 ? "md:translate-y-8" : ""}`}>
+              <span className="mx-auto -mt-5 block h-5 w-20 rotate-[-3deg] bg-gold-light/70" aria-hidden="true" />
+              <div className="relative mt-1 aspect-[4/5] overflow-hidden bg-sand">
+                <Image src={img.src} alt={img.alt} fill sizes="(min-width:768px) 22vw, 45vw" className="object-cover" style={{ objectPosition: img.position }} />
+              </div>
+              <figcaption className="type-caption mt-3 text-center text-muted">{img.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

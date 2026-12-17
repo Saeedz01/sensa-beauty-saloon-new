@@ -1,67 +1,41 @@
-"use client";
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICE_CATEGORIES, whatsappLink } from "@/lib/sensa-services";
 
-const TONES = ["bg-coal text-cream", "bg-brand text-cream", "bg-sand text-ink", "bg-ink text-cream", "bg-brand-dark text-cream", "bg-tan text-ink"];
-
 export default function HomeServices() {
-  const root = useRef<HTMLElement>(null);
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>(".service-card").forEach((card, i, cards) => {
-          if (i === cards.length - 1) return;
-          gsap.to(card, {
-            scale: 0.92, opacity: 0.55, ease: "none", transformOrigin: "center top",
-            scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top+=120", scrub: true },
-          });
-        });
-        gsap.fromTo(".services-head", { y: 40, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.9, ease: "power3.out",
-          scrollTrigger: { trigger: root.current, start: "top 75%" },
-        });
-      });
-    }, root);
-    return () => ctx.revert();
-  }, []);
   return (
-    <section ref={root} id="services" className="bg-ink py-24 lg:py-32">
+    <section id="services" className="bg-cream py-24 text-ink lg:py-32">
       <div className="site-container">
-        <div className="services-head flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="type-eyebrow text-gold">Services</p>
-            <h2 className="type-h1 mt-4 text-cream">One ritual,<br /><span className="type-italic text-gold-light">six ways to glow.</span></h2>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="type-eyebrow text-brand">The service index</p>
+            <h2 className="type-h1 mt-4">Pick your <span className="type-italic text-brand">chair.</span></h2>
           </div>
-          <p className="type-lead max-w-sm text-cream/70">Keep scrolling — each treatment stacks over the last. Tap any card to book it on WhatsApp.</p>
+          <p className="type-lead text-muted lg:col-span-4">Six ways to glow, listed like the salon board. Tap a line to book it on WhatsApp.</p>
         </div>
-        <div className="mt-14">
+        <div className="mt-14 border-t-2 border-ink">
           {SERVICE_CATEGORIES.map((s, i) => (
-            <article key={s.id} className={`service-card sticky overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ${TONES[i]}`} style={{ top: `${88 + i * 14}px`, marginBottom: "2rem" }}>
-              <div className="grid md:grid-cols-2">
-                <div className="flex flex-col justify-between gap-8 p-8 lg:p-14">
-                  <div className="flex items-center justify-between">
-                    <span className="type-overline opacity-70">{s.pill}</span>
-                    <span className="type-h3 opacity-40">0{i + 1}</span>
-                  </div>
-                  <div>
-                    <h3 className="type-h2">{s.name}</h3>
-                    <p className="type-body-lg mt-4 max-w-md opacity-80">{s.description}</p>
-                    <div className="mt-8 flex flex-wrap items-center gap-5">
-                      <p className="type-body-sm uppercase tracking-widest opacity-70">From <span className="type-price normal-case tracking-normal">{s.fromPrice}</span></p>
-                      <a href={whatsappLink(`Hello SenSa Beauty & Spa, I would like to book: ${s.name}.`)} target="_blank" rel="noreferrer" className="btn-gold type-button-sm">Book This</a>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative min-h-64 md:min-h-[26rem]">
-                  <Image src={s.image} alt={s.imageAlt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" style={{ objectPosition: s.imagePosition ?? "50% 50%" }} />
-                </div>
-              </div>
-            </article>
+            <a key={s.id} href={whatsappLink(`Hello SenSa Beauty & Spa, I would like to book ${s.name}.`)} target="_blank" rel="noreferrer"
+              className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-ink/20 py-6 transition-colors hover:bg-sand/70 sm:gap-8 sm:py-8">
+              <span className="type-h2 w-14 text-brand/30 transition-colors group-hover:text-brand sm:w-20">{String(i + 1).padStart(2, "0")}</span>
+              <span className="flex items-center gap-5">
+                <span className="arch relative hidden h-24 w-20 shrink-0 overflow-hidden bg-sand min-[480px]:block lg:hidden">
+                  <Image src={s.image} alt={s.imageAlt} fill sizes="80px" className="object-cover" style={{ objectPosition: s.imagePosition ?? "50% 50%" }} />
+                </span>
+                <span>
+                  <span className="type-h2 block leading-tight transition-transform duration-300 group-hover:translate-x-2">{s.name}</span>
+                  <span className="type-body mt-1 block max-w-xl text-muted">{s.description}</span>
+                  <span className="type-overline mt-2 block text-brown">{s.pill}</span>
+                </span>
+              </span>
+              <span className="text-right">
+                <span className="type-overline block text-brown">from</span>
+                <span className="type-h2 text-brand">{s.fromPrice}</span>
+                <span className="type-nav mt-1 block text-ink/60 group-hover:text-brand">Book →</span>
+              </span>
+              <span className="arch pointer-events-none absolute right-56 top-1/2 z-10 hidden h-64 w-48 -translate-y-1/2 rotate-6 overflow-hidden opacity-0 shadow-2xl shadow-brown/30 transition-all duration-300 group-hover:rotate-3 group-hover:opacity-100 lg:block" aria-hidden="true">
+                <Image src={s.image} alt="" fill sizes="192px" className="object-cover" style={{ objectPosition: s.imagePosition ?? "50% 50%" }} />
+              </span>
+            </a>
           ))}
         </div>
       </div>

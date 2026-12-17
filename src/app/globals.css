@@ -23,13 +23,13 @@
 }
 
 html { scroll-behavior: smooth; }
-body { overflow-x: clip; background: var(--color-ink); color: var(--color-cream); }
+body { overflow-x: clip; background: var(--color-cream); color: var(--color-ink); }
 ::selection { background: var(--color-brand); color: #fff; }
 
 @layer components {
   .site-container { margin-inline: auto; width: 100%; max-width: 1440px; padding-inline: 1.25rem; }
   @media (min-width: 1024px) { .site-container { padding-inline: 4rem; } }
-  .btn-gold, .btn-ghost, .btn-red {
+  .btn-gold, .btn-ghost, .btn-red, .btn-outline {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
     padding: 1rem 2rem; border-radius: 999px; text-transform: uppercase;
     letter-spacing: .14em; cursor: pointer;
@@ -41,15 +41,14 @@ body { overflow-x: clip; background: var(--color-ink); color: var(--color-cream)
   .btn-red:hover { background: var(--color-brand-bright); transform: translateY(-2px); }
   .btn-ghost { border: 1px solid rgb(250 243 232 / .45); color: var(--color-cream); }
   .btn-ghost:hover { border-color: var(--color-gold); color: var(--color-gold-light); transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); background: transparent; }
+  .btn-outline:hover { background: var(--color-ink); color: var(--color-cream); transform: translateY(-2px); }
   .outline-text { color: transparent; -webkit-text-stroke: 1.5px rgb(201 162 39 / .55); }
   .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
-  @keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .marquee-track { animation: marquee-x 28s linear infinite; }
-  .marquee-track-rev { animation: marquee-x 36s linear infinite reverse; }
-  @keyframes float-petal { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(24deg); } }
-  .petal-float { animation: float-petal 7s ease-in-out infinite; }
+  .vertical-label { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .arch { border-radius: 999px 999px 1.5rem 1.5rem; }
+  .arch-frame { border-radius: 999px 999px 1.5rem 1.5rem; box-shadow: 0 0 0 1px var(--color-gold), 0 0 0 10px var(--color-cream), 0 0 0 11px var(--color-tan); }
   @media (prefers-reduced-motion: reduce) {
-    .marquee-track, .marquee-track-rev, .petal-float { animation: none; }
     html { scroll-behavior: auto; }
   }
 }
