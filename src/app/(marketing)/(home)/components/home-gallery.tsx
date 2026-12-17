@@ -1,27 +1,24 @@
 import Image from "next/image";
 import { GALLERY_IMAGES } from "@/lib/sensa-content";
 
-const ROT = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "rotate-1", "-rotate-2", "rotate-2", "-rotate-3"];
-
 export default function HomeGallery() {
   return (
-    <section id="gallery" className="bg-sand py-24 text-ink lg:py-32">
+    <section id="gallery" className="bg-cream py-20 text-ink lg:py-28">
       <div className="site-container">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="type-eyebrow text-brand">From the vanity table</p>
-            <h2 className="type-h1 mt-4">Pinned up <span className="type-italic text-brand">at SenSa.</span></h2>
-          </div>
-          <p className="type-script-md text-brown">facials · brows · lashes · massage</p>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="type-eyebrow text-brand">Gallery</p>
+          <h2 className="type-h1 mt-4">Inside <span className="type-italic text-brand">SenSa.</span></h2>
+          <p className="type-lead mt-5 text-muted">Facials, brows, lashes and massage — the treatments behind the menu.</p>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4 lg:gap-8">
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {GALLERY_IMAGES.map((img, i) => (
-            <figure key={`${img.src}-${i}`} className={`${ROT[i]} bg-white p-2.5 pb-4 shadow-lg shadow-brown/20 transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] ${i % 2 ? "md:translate-y-8" : ""}`}>
-              <span className="mx-auto -mt-5 block h-5 w-20 rotate-[-3deg] bg-gold-light/70" aria-hidden="true" />
-              <div className="relative mt-1 aspect-[4/5] overflow-hidden bg-sand">
-                <Image src={img.src} alt={img.alt} fill sizes="(min-width:768px) 22vw, 45vw" className="object-cover" style={{ objectPosition: img.position }} />
-              </div>
-              <figcaption className="type-caption mt-3 text-center text-muted">{img.alt}</figcaption>
+            <figure key={`${img.src}-${i}`} className={`group relative overflow-hidden rounded-[1.25rem] bg-sand ${i === 0 || i === 5 ? "col-span-2 aspect-[16/10] lg:aspect-auto lg:row-span-2 lg:h-full lg:min-h-[26rem]" : "aspect-[4/5]"}`}>
+              <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                style={{ objectPosition: img.position }} />
+              <figcaption className="type-overline absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/65 to-transparent px-4 pb-3.5 pt-10 text-cream">
+                {img.alt}
+              </figcaption>
             </figure>
           ))}
         </div>
