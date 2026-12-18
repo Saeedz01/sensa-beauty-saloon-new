@@ -1,8 +1,6 @@
-import Link from "next/link";
-
 export default function SiteLogo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="SenSa Beauty and Spa home">
+    <a href="#home" className="flex items-center gap-3" aria-label="SenSa Beauty and Spa home">
       <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="24" cy="24" r="22" stroke="#c9a227" strokeWidth="1.5" />
         <circle cx="24" cy="24" r="18.5" stroke="#c9a227" strokeWidth="0.75" opacity="0.6" />
@@ -13,6 +11,6 @@ export default function SiteLogo({ dark = false }: { dark?: boolean }) {
         <span className={`type-script-sm block ${dark ? "text-ink" : "text-cream"}`}>SenSa</span>
         <span className="type-overline block text-gold">Beauty &amp; Spa</span>
       </span>
-    </Link>
+    </a>
   );
 }

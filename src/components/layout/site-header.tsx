@@ -1,15 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import SiteLogo from "./site-logo";
 import { BOOK_LINK, SENSA } from "@/lib/sensa-services";
 
 const LINKS = [
-  { label: "Services", href: "/services" },
-  { label: "Price Menu", href: "/#prices" },
-  { label: "About", href: "/#about" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Contact", href: "/contact" },
+  { label: "Treatments", href: "#services" },
+  { label: "Price Menu", href: "#prices" },
+  { label: "About", href: "#about" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function SiteHeader() {
@@ -28,7 +27,7 @@ export default function SiteHeader() {
         <SiteLogo dark />
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="type-nav text-ink/70 transition-colors hover:text-brand">{l.label}</Link>
+            <a key={l.href} href={l.href} className="type-nav text-ink/70 transition-colors hover:text-brand">{l.label}</a>
           ))}
           <a href={SENSA.phoneHref} className="type-nav text-brand">{SENSA.phoneDisplay}</a>
           <a href={BOOK_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full bg-brand uppercase tracking-[.14em] text-white transition-colors hover:bg-brand-dark type-button-sm min-h-11 px-6 py-2.5">Book Now</a>
@@ -43,7 +42,7 @@ export default function SiteHeader() {
       {open && (
         <nav className="site-container flex flex-col pb-6 lg:hidden" aria-label="Mobile">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="type-nav border-b border-hairline py-4 text-ink">{l.label}</Link>
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="type-nav border-b border-hairline py-4 text-ink">{l.label}</a>
           ))}
           <a href={BOOK_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full bg-brand uppercase tracking-[.14em] text-white transition-colors hover:bg-brand-dark type-button-sm mt-5 min-h-13 px-9 py-4">Book on WhatsApp</a>
           <a href={SENSA.phoneHref} className="inline-flex min-h-13 items-center justify-center rounded-full border border-brand px-9 py-4 uppercase tracking-[.14em] text-brand transition-colors hover:bg-sand type-button-sm mt-3">Call {SENSA.phoneDisplay}</a>
